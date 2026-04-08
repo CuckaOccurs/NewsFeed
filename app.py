@@ -744,9 +744,9 @@ def api_set_theme():
     """Update theme preference."""
     global config
     data = request.json
-    theme = data.get('theme', 'browser')
+    theme = data.get('theme', 'dark')
     
-    if theme not in ['browser', 'light', 'dark']:
+    if theme not in ['light', 'dark']:
         return jsonify({'error': 'Invalid theme'}), 400
     
     if 'app' not in config:

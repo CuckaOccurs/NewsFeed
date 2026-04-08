@@ -90,10 +90,10 @@ async function loadConfig() {
 
 function applyTheme(theme) {
     const html = document.documentElement;
-    if (theme === 'browser') {
-        html.removeAttribute('data-theme');
+    if (theme === 'light') {
+        html.setAttribute('data-theme', 'light');
     } else {
-        html.setAttribute('data-theme', theme);
+        html.setAttribute('data-theme', 'dark');
     }
     const select = document.getElementById('theme-select');
     if (select) select.value = theme;
