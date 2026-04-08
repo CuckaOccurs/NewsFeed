@@ -1,0 +1,69 @@
+# NewsFeed .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+
+# Database
+db/*.db
+db/*.sqlite
+db/*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+data/exports/*
+data/documents/*
+data/cache/*
+!data/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.directory
+Thumbs.db
+
+# User config (keep defaults, not user customizations)
+config/user_config.json
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+
+# Keep empty directories
+!*/
+!.gitkeep

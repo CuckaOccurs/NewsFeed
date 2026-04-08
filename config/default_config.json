@@ -1,0 +1,74 @@
+{
+  "app": {
+    "name": "NewsFeed",
+    "port": 5050,
+    "host": "127.0.0.1",
+    "debug": false,
+    "theme": "dark"
+  },
+  "feeds": {
+    "poll_interval_seconds": 300,
+    "timeout_seconds": 15,
+    "max_workers": 10,
+    "user_agent": "NewsFeed/1.0 (Investigative Journalism Tool)"
+  },
+  "articles": {
+    "retention_days": 3,
+    "min_score_inbox": 1,
+    "min_score_feed": 2,
+    "min_score_map": 3
+  },
+  "geocoding": {
+    "enabled": true,
+    "provider": "nominatim",
+    "cache_size": 500,
+    "rate_limit_delay": 1.1
+  },
+  "export": {
+    "include_links": true,
+    "include_images": false,
+    "format_default": "markdown"
+  },
+  "threads": {
+    "children": {
+      "keywords": ["child", "children", "minor", "youth", "abuse", "trafficking", "exploitation", "foster", "missing", "runaway"],
+      "enabled": true
+    },
+    "trafficking": {
+      "keywords": ["trafficking", "human trafficking", "sex trafficking", "trafficker", "exploited", "grooming", "prostitution", "smuggling"],
+      "enabled": true
+    },
+    "government": {
+      "keywords": ["government", "corruption", "cover up", "bribery", "police", "official", "contract", "investigation", "audit"],
+      "enabled": true
+    },
+    "money": {
+      "keywords": ["money laundering", "fraud", "embezzlement", "financial crime", "asset", "funding", "donation", "contract"],
+      "enabled": true
+    }
+  },
+  "communications": {
+    "telegram": {
+      "enabled": false,
+      "token": null,
+      "chat_id": null
+    },
+    "slack": {
+      "enabled": false,
+      "webhook_url": null
+    },
+    "webhook": {
+      "enabled": false,
+      "url": null
+    },
+    "email": {
+      "enabled": false,
+      "smtp_server": null,
+      "from_addr": null,
+      "to_addr": null
+    }
+  },
+  "database": {
+    "path": "./db/watchfeed.db"
+  }
+}
