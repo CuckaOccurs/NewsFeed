@@ -715,13 +715,29 @@ def api_set_config():
     global config
     data = request.json
     
-    # Update config (safely)
+    # Deep merge for nested dicts
     for key, value in data.items():
-        if key not in ['database']:  # Don't allow database path from API
-            config[key] = value
+        if key not in ['database']:
+            if isinstance(value, dict) and key in config and isinstance(config[key], dict):
+                config[key].update(value)
+            else:
+                config[key] = value
     
     save_config()
     return jsonify({'success': True})
+
+@app.route('/api/config/reset', methods=['POST'])
+def api_reset_config():
+    """Reset config to defaults."""
+    global config
+    CONFIG_DIR.mkdir(exist_ok=True)
+    default_path = CONFIG_DIR / 'default_config.json'
+    
+    with open(default_path, 'r') as f:
+        config = json.load(f)
+    
+    save_config()
+    return jsonify({'success': True, 'config': config})
 
 @app.route('/api/settings/theme', methods=['POST'])
 def api_set_theme():

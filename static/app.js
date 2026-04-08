@@ -525,14 +525,17 @@ async function saveSettings() {
 async function resetSettings() {
     if (confirm('Reset all settings to defaults? This cannot be undone.')) {
         try {
-            // Reset by reloading config from server
-            await loadConfig();
+            // Call reset endpoint on server
+            const resp = await api('/config/reset', {
+                method: 'POST',
+                body: {}
+            });
             
             // Update UI with defaults
-            document.getElementById('poll-interval').value = state.config.feeds.poll_interval_seconds;
-            document.getElementById('retention-days').value = state.config.articles.retention_days;
-            document.getElementById('theme-select').value = state.config.app.theme;
-            applyTheme(state.config.app.theme);
+            document.getElementById('poll-interval').value = resp.config.feeds.poll_interval_seconds;
+            document.getElementById('retention-days').value = resp.config.articles.retention_days;
+            document.getElementById('theme-select').value = resp.config.app.theme;
+            applyTheme(resp.config.app.theme);
             
             showNotification('Settings reset to defaults');
             logger('Settings reset to defaults');
