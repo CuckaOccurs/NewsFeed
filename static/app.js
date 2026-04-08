@@ -38,6 +38,7 @@ async function init() {
         
         // Setup UI
         setupEventListeners();
+        populateSettings();
         renderArticles();
         
         logger('App initialized');
@@ -360,11 +361,21 @@ function switchView(viewName) {
 }
 
 function renderBoard() {
-    const statuses = ['inbox', 'in-review', 'verified', 'published'];
+    const statusMap = {
+        'inbox': 'board-inbox',
+        'in-review': 'board-review',
+        'verified': 'board-verified',
+        'published': 'board-published'
+    };
     
-    statuses.forEach(status => {
+    Object.entries(statusMap).forEach(([status, containerId]) => {
         const articles = state.articles.filter(a => a.status === status);
-        const container = document.getElementById(`board-${status.replace('-', '')}`);
+        const container = document.getElementById(containerId);
+        
+        if (!container) {
+            logger(`Board container not found: ${containerId}`, 'error');
+            return;
+        }
         
         container.innerHTML = articles.map(a => `
             <div class="board-card" onclick="selectArticle(${a.id})">
@@ -488,6 +499,67 @@ function showNotification(msg, type = 'info') {
     // TODO: Add visual toast notification
 }
 
+async function saveSettings() {
+    try {
+        const pollInterval = parseInt(document.getElementById('poll-interval').value) || 300;
+        const retentionDays = parseInt(document.getElementById('retention-days').value) || 3;
+        
+        const updates = {
+            feeds: { poll_interval_seconds: pollInterval },
+            articles: { retention_days: retentionDays }
+        };
+        
+        await api('/config', {
+            method: 'POST',
+            body: updates
+        });
+        
+        showNotification('Settings saved successfully');
+        logger('Settings saved');
+    } catch (err) {
+        logger('Failed to save settings: ' + err.message, 'error');
+        showNotification('Failed to save settings: ' + err.message);
+    }
+}
+
+async function resetSettings() {
+    if (confirm('Reset all settings to defaults? This cannot be undone.')) {
+        try {
+            // Reset by reloading config from server
+            await loadConfig();
+            
+            // Update UI with defaults
+            document.getElementById('poll-interval').value = state.config.feeds.poll_interval_seconds;
+            document.getElementById('retention-days').value = state.config.articles.retention_days;
+            document.getElementById('theme-select').value = state.config.app.theme;
+            applyTheme(state.config.app.theme);
+            
+            showNotification('Settings reset to defaults');
+            logger('Settings reset to defaults');
+        } catch (err) {
+            logger('Failed to reset settings: ' + err.message, 'error');
+            showNotification('Failed to reset settings: ' + err.message);
+        }
+    }
+}
+
+function populateSettings() {
+    if (!state.config) return;
+    
+    // Populate settings inputs from config
+    const poll = document.getElementById('poll-interval');
+    if (poll && state.config.feeds) poll.value = state.config.feeds.poll_interval_seconds;
+    
+    const retention = document.getElementById('retention-days');
+    if (retention && state.config.articles) retention.value = state.config.articles.retention_days;
+    
+    const dbPath = document.getElementById('db-path');
+    if (dbPath && state.config.database) dbPath.value = state.config.database.path;
+    
+    const theme = document.getElementById('theme-select');
+    if (theme && state.config.app) theme.value = state.config.app.theme;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // EVENT LISTENERS
 // ─────────────────────────────────────────────────────────────────────────────
@@ -526,9 +598,8 @@ function setupEventListeners() {
         });
     });
     
-    document.getElementById('save-settings-btn').addEventListener('click', () => {
-        showNotification('Settings saved (TODO: Implement)');
-    });
+    document.getElementById('save-settings-btn').addEventListener('click', saveSettings);
+    document.getElementById('reset-settings-btn').addEventListener('click', resetSettings);
     
     // Keyboard shortcuts
     document.addEventListener('keydown', handleKeyboardShortcuts);
