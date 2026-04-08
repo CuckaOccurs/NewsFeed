@@ -723,6 +723,22 @@ def api_set_config():
     save_config()
     return jsonify({'success': True})
 
+@app.route('/api/settings/theme', methods=['POST'])
+def api_set_theme():
+    """Update theme preference."""
+    global config
+    data = request.json
+    theme = data.get('theme', 'browser')
+    
+    if theme not in ['browser', 'light', 'dark']:
+        return jsonify({'error': 'Invalid theme'}), 400
+    
+    if 'app' not in config:
+        config['app'] = {}
+    config['app']['theme'] = theme
+    save_config()
+    return jsonify({'success': True, 'theme': theme})
+
 # ═════════════════════════════════════════════════════════════════════════════
 # API ENDPOINTS — STATS
 # ═════════════════════════════════════════════════════════════════════════════

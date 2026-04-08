@@ -84,6 +84,18 @@ async function api(endpoint, options = {}) {
 
 async function loadConfig() {
     state.config = await api('/config');
+    applyTheme(state.config.app.theme);
+}
+
+function applyTheme(theme) {
+    const html = document.documentElement;
+    if (theme === 'browser') {
+        html.removeAttribute('data-theme');
+    } else {
+        html.setAttribute('data-theme', theme);
+    }
+    const select = document.getElementById('theme-select');
+    if (select) select.value = theme;
 }
 
 async function loadArticles() {
@@ -502,6 +514,18 @@ function setupEventListeners() {
     document.getElementById('refresh-feeds-btn').addEventListener('click', refreshFeeds);
     
     // Settings
+    document.getElementById('theme-select').addEventListener('change', (e) => {
+        const theme = e.target.value;
+        applyTheme(theme);
+        api('/settings/theme', {
+            method: 'POST',
+            body: { theme }
+        }).catch(err => {
+            logger('Failed to save theme setting: ' + err.message, 'error');
+            showNotification('Failed to save theme');
+        });
+    });
+    
     document.getElementById('save-settings-btn').addEventListener('click', () => {
         showNotification('Settings saved (TODO: Implement)');
     });
