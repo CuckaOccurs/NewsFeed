@@ -3,20 +3,20 @@
    Dark theme, CSS variables, accessible ═════════════════════════════════════ */
 
 :root {
-    /* Colors — Dark Theme (default) */
-    --color-bg-primary: #0a0e27;
-    --color-bg-secondary: #151b35;
-    --color-bg-tertiary: #1a2140;
-    --color-text-primary: #e8eef7;
-    --color-text-secondary: #a8b2d1;
-    --color-text-tertiary: #6b7590;
-    --color-accent: #4f46e5;
-    --color-accent-light: #6366f1;
-    --color-success: #10b981;
-    --color-warning: #f59e0b;
-    --color-error: #ef4444;
-    --color-border: #2d3447;
-    --color-hover: #1f2749;
+    /* Colors — Dark Theme (Adwaita-inspired) */
+    --color-bg-primary: #1e1e1e;
+    --color-bg-secondary: #2d2d2d;
+    --color-bg-tertiary: #3a3a3a;
+    --color-text-primary: #f5f5f5;
+    --color-text-secondary: #b0b0b0;
+    --color-text-tertiary: #808080;
+    --color-accent: #3584e4;
+    --color-accent-light: #5ba3f5;
+    --color-success: #26a269;
+    --color-warning: #f8e45c;
+    --color-error: #e01b24;
+    --color-border: #464646;
+    --color-hover: #3a3a3a;
 
     /* Spacing */
     --space-xs: 0.25rem;
@@ -89,19 +89,19 @@
 
 /* Explicit Dark Theme */
 [data-theme="dark"] {
-    --color-bg-primary: #0a0e27;
-    --color-bg-secondary: #151b35;
-    --color-bg-tertiary: #1a2140;
-    --color-text-primary: #e8eef7;
-    --color-text-secondary: #a8b2d1;
-    --color-text-tertiary: #6b7590;
-    --color-accent: #4f46e5;
-    --color-accent-light: #6366f1;
-    --color-success: #10b981;
-    --color-warning: #f59e0b;
-    --color-error: #ef4444;
-    --color-border: #2d3447;
-    --color-hover: #1f2749;
+    --color-bg-primary: #1e1e1e;
+    --color-bg-secondary: #2d2d2d;
+    --color-bg-tertiary: #3a3a3a;
+    --color-text-primary: #f5f5f5;
+    --color-text-secondary: #b0b0b0;
+    --color-text-tertiary: #808080;
+    --color-accent: #3584e4;
+    --color-accent-light: #5ba3f5;
+    --color-success: #26a269;
+    --color-warning: #f8e45c;
+    --color-error: #e01b24;
+    --color-border: #464646;
+    --color-hover: #3a3a3a;
 }
 
 * {
