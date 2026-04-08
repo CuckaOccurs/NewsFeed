@@ -350,9 +350,10 @@ function switchView(viewName) {
     const view = document.getElementById(`view-${viewName}`);
     if (view) view.classList.add('active');
     
-    // Update button state
+    // Update button state - find the button with matching data-view
     document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
+    const activeBtn = document.querySelector(`.view-btn[data-view="${viewName}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
     
     // Render content
     if (viewName === 'feeds') renderFeeds();
