@@ -10,13 +10,15 @@
     "poll_interval_seconds": 300,
     "timeout_seconds": 15,
     "max_workers": 10,
-    "user_agent": "NewsFeed/1.0 (Investigative Journalism Tool)"
+    "user_agent": "NewsFeed/4.0 (Investigative Journalism Tool)"
   },
   "articles": {
     "retention_days": 3,
     "min_score_inbox": 1,
     "min_score_feed": 2,
-    "min_score_map": 3
+    "min_score_map": 3,
+    "fetch_full_text_min_score": 4,
+    "max_full_text_workers": 4
   },
   "geocoding": {
     "enabled": true,
@@ -44,6 +46,14 @@
     },
     "money": {
       "keywords": ["money laundering", "fraud", "embezzlement", "financial crime", "asset", "funding", "donation", "contract"],
+      "enabled": true
+    },
+    "facilities": {
+      "keywords": ["Lily Academy", "Desert Lily", "group home", "DCS", "CPS", "CAS"],
+      "enabled": true
+    },
+    "canada": {
+      "keywords": ["RCMP", "CAS", "child welfare", "missing youth", "Vancouver", "Toronto shelter", "group home Canada"],
       "enabled": true
     }
   },

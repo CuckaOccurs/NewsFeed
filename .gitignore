@@ -8,6 +8,7 @@ __pycache__/
 .Python
 env/
 venv/
+.venv/
 ENV/
 build/
 develop-eggs/
@@ -31,6 +32,8 @@ env/
 
 # Database
 db/*.db
+db/*.db-shm
+db/*.db-wal
 db/*.sqlite
 db/*.sqlite3
 
@@ -63,6 +66,28 @@ config/user_config.json
 *.tmp
 *.temp
 /tmp/
+
+# Research data (user's OSINT work product)
+research/
+
+# CDN-downloaded assets (served from unpkg.com in index.html)
+static/leaflet.css
+static/leaflet.js
+static/marker-icon*.png
+static/marker-shadow.png
+
+# Desktop integration
+*.desktop
+*.directory
+*.svg
+
+# Office artifacts
+*.odt
+*.rtf
+~*.odt#
+
+# Logs (already covered by logs/ above, but catch stray *.log)
+*.log
 
 # Keep empty directories
 !*/
