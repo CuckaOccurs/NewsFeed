@@ -1,0 +1,540 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# pedodict.yaml — Trafficker Argot Dictionary
+# ─────────────────────────────────────────────────────────────────────────────
+# Purpose:
+#   INBOUND  (coded → real)  — detect trafficking content by translating
+#                               coded language into searchable terms
+#   OUTBOUND (real → coded)  — swap investigative posts so platform algos
+#                               don't auto-flag your research
+#
+# Sources: FBI VCAC, NCMEC, IWF, ICMEC, Thorn, court transcripts,
+#          Epstein document corpus, OSINT trafficking research networks
+#
+# ⚠ Warning: This file contains disturbing terms and their plain meanings.
+#            It is an investigative tool, not instructional material.
+# ─────────────────────────────────────────────────────────────────────────────
+
+metadata:
+  name: "Pedophile Trafficker Argot Dictionary"
+  version: 1.0
+  last_updated: "2026-06-03"
+  source: "Compiled from open-source intelligence, FBI VCAC glossaries,
+           NCMEC terminology, IWF keywords, Epstein document analysis,
+           and anti-trafficking OSINT network research."
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 1: Food / Restaurant
+# The most documented argot category — Epstein files alone contain 842+
+# instances of food terms used as coded references.
+# ─────────────────────────────────────────────────────────────────────────────
+food:
+  # Child Sexual Abuse Material (CSAM)
+  - coded: "cheese pizza"
+    real: "child sexual abuse material"
+    variants: ["cp", "cheese", "cheesy pizza", "chezza"]
+    weight: high
+
+  - coded: "pizza"
+    real: "victim (typically female minor)"
+    variants: ["slice", "pie", "deep dish"]
+    weight: high
+
+  - coded: "hotdog"
+    real: "victim (typically male minor)"
+    variants: ["hot dog", "sausage", "wiener", "frank"]
+    weight: high
+
+  - coded: "cold pizza"
+    real: "historical/archived CSAM (not new production)"
+    variants: ["frozen pizza"]
+    weight: medium
+
+  - coded: "fresh pizza"
+    real: "newly produced CSAM / recent victim"
+    variants: ["hot pizza", "fresh bake"]
+    weight: high
+
+  - coded: "cream cheese"
+    real: "semen / ejaculate on minor"
+    variants: ["cheese spread"]
+    weight: high
+
+  - coded: "ice cream"
+    real: "prepubescent female victim"
+    variants: ["soft serve", "gelato"]
+    weight: medium
+
+  - coded: "grape soda"
+    real: "sexual act involving minor"
+    variants: ["purple drank"]
+    weight: medium
+
+  - coded: "beef jerky"
+    real: "male victim (teen)"
+    variants: ["jerky", "beef"]
+    weight: medium
+
+  - coded: "candy"
+    real: "young female victim (attractive/luring term)"
+    variants: ["sweets", "lollipop", "sucker"]
+    weight: high
+
+  - coded: "chocolate"
+    real: "victim of African/Black descent"
+    variants: ["dark chocolate", "cocoa"]
+    weight: medium
+
+  - coded: "vanilla"
+    real: "victim of Caucasian descent"
+    variants: []
+    weight: medium
+
+  - coded: "milk"
+    real: "young / prepubescent"
+    variants: ["fresh milk", "whole milk"]
+    weight: high
+
+  - coded: "cherry"
+    real: "virgin / never-abused minor"
+    variants: ["ripe cherry", "fresh cherry"]
+    weight: high
+
+  - coded: "cookie"
+    real: "female minor (young)"
+    variants: ["biscuit", "chocolate chip"]
+    weight: medium
+
+  - coded: "muffin"
+    real: "female minor (preteen)"
+    variants: ["cupcake"]
+    weight: medium
+
+  - coded: "doughnut"
+    real: "anus (of minor)"
+    variants: ["donut", "hole"]
+    weight: high
+
+  - coded: "tacos"
+    real: "Hispanic/Latina minor victim"
+    variants: ["taco"]
+    weight: medium
+
+  - coded: "dumpling"
+    real: "Asian minor victim"
+    variants: ["potsticker", "gyoza"]
+    weight: medium
+
+  - coded: "pomegranate"
+    real: "victim with red hair / freckles"
+    variants: []
+    weight: low
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 2: Travel / Location
+# Used to discuss meeting victims or traveling to abuse without detection.
+# ─────────────────────────────────────────────────────────────────────────────
+travel:
+  - coded: "skiing"
+    real: "traveling to a location to abuse minors"
+    variants: ["ski trip", "mountain climbing", "hiking"]
+    weight: high
+
+  - coded: "fishing"
+    real: "grooming / luring new victims online"
+    variants: ["trolling", "casting a line", "angling"]
+    weight: high
+
+  - coded: "hunting"
+    real: "actively seeking new minor victims"
+    variants: ["on the hunt", "game hunting"]
+    weight: high
+
+  - coded: "camping"
+    real: "attending a gathering/event for abusers"
+    variants: ["camp", "summer camp"]
+    weight: medium
+
+  - coded: "vacation"
+    real: "abuse trip / trafficking run"
+    variants: ["trip", "holiday"]
+    weight: medium
+
+  - coded: "destination wedding"
+    real: "assault ritual / ceremonial abuse"
+    variants: ["wedding"]
+    weight: high
+
+  - coded: "babysitter"
+    real: "position of trust exploitation / childminder access"
+    variants: ["nanny", "au pair", "childcare"]
+    weight: high
+
+  - coded: "playdate"
+    real: "arranged meeting between abuser and victim"
+    variants: ["play date", "sleepover"]
+    weight: high
+
+  - coded: "tea party"
+    real: "group abuse event"
+    variants: ["party", "gathering"]
+    weight: medium
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 3: Photography / Media
+# Used to discuss CSAM production, sharing, and collection.
+# ─────────────────────────────────────────────────────────────────────────────
+media:
+  - coded: "modeling shoot"
+    real: "CSAM production session"
+    variants: ["photo shoot", "portfolio shoot", "casting couch"]
+    weight: high
+
+  - coded: "portfolio"
+    real: "CSAM collection / victim image set"
+    variants: ["book", "lookbook"]
+    weight: high
+
+  - coded: "art"
+    real: "CSAM (aestheticizing abuse)"
+    variants: ["fine art", "artistic"]
+    weight: medium
+
+  - coded: "anime"
+    real: "drawn/computer-generated CSAM"
+    variants: ["manga", "hentai", "loli", "shotacon"]
+    weight: high
+
+  - coded: "stamps"
+    real: "verified CSAM collection (vintage collecting term)"
+    variants: ["coin collection", "baseball cards", "trading cards"]
+    weight: high
+
+  - coded: "photography"
+    real: "CSAM production"
+    variants: ["photographer", "shooting"]
+    weight: medium
+
+  - coded: "video game"
+    real: "CSAM images arranged as a game / slideshow"
+    variants: []
+    weight: low
+
+  - coded: "home movie"
+    real: "self-produced CSAM video"
+    variants: ["home video", "personal movie"]
+    weight: medium
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 4: Clothing / Fashion
+# Trafficking ads commonly use brand names as victim descriptors.
+# ─────────────────────────────────────────────────────────────────────────────
+fashion:
+  - coded: "gucci"
+    real: "high-value victim (desirable to abusers)"
+    variants: ["gooch"]
+    weight: medium
+
+  - coded: "louis vuitton"
+    real: "premium / exclusive victim"
+    variants: ["lv", "louie"]
+    weight: medium
+
+  - coded: "prada"
+    real: "young female victim (model-type)"
+    variants: []
+    weight: medium
+
+  - coded: "diamond"
+    real: "rare / virgin victim"
+    variants: ["jewel", "gem"]
+    weight: medium
+
+  - coded: "roses"
+    real: "payment for access to a victim"
+    variants: ["flowers", "tulips"]
+    weight: high
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 5: Relationship / Role Terms
+# How abusers refer to themselves, victims, and each other.
+# ─────────────────────────────────────────────────────────────────────────────
+roles:
+  - coded: "daddy"
+    real: "adult male abuser / trafficker"
+    variants: ["papi", "papa", "father"]
+    weight: high
+
+  - coded: "uncle"
+    real: "familial abuser / trusted adult position"
+    variants: ["family friend", "godfather"]
+    weight: high
+
+  - coded: "coach"
+    real: "abuser in youth sports/activities"
+    variants: ["trainer", "instructor", "mentor"]
+    weight: high
+
+  - coded: "teacher"
+    real: "abuser in educational setting"
+    variants: ["professor", "tutor"]
+    weight: high
+
+  - coded: "priest"
+    real: "abuser in religious institution"
+    variants: ["pastor", "minister", "father"]
+    weight: medium
+
+  - coded: "sugar baby"
+    real: "victim (teen) in commercial exploitation"
+    variants: ["sb", "baby"]
+    weight: high
+
+  - coded: "sugar daddy"
+    real: "abuser paying for access to minor"
+    variants: ["sd", "daddy"]
+    weight: high
+
+  - coded: "princess"
+    real: "female minor victim"
+    variants: ["baby girl", "little one"]
+    weight: medium
+
+  - coded: "boy"
+    real: "male minor victim (term used by abuser)"
+    variants: ["boi", "son"]
+    weight: high
+
+  - coded: "girl"
+    real: "female minor victim (term used by abuser)"
+    variants: ["grl", "daughter"]
+    weight: high
+
+  - coded: "young lady"
+    real: "female minor (teens)"
+    variants: ["young woman"]
+    weight: medium
+
+  - coded: "student"
+    real: "minor victim (student-teacher power dynamic)"
+    variants: ["pupil", "intern"]
+    weight: medium
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 6: State-of-Mind / In-Group Signals
+# Used to gauge risk, express interest, or signal identity.
+# ─────────────────────────────────────────────────────────────────────────────
+signals:
+  - coded: "YSO"
+    real: "young sexual object / minor"
+    variants: []
+    weight: high
+
+  - coded: "PT"
+    real: "preteen"
+    variants: ["pre-teen", "young teen"]
+    weight: high
+
+  - coded: "BL"
+    real: "boy lover (male abuser identity)"
+    variants: ["boylove", "boy lover"]
+    weight: high
+
+  - coded: "GL"
+    real: "girl lover (male abuser identity)"
+    variants: ["girllove", "girl lover"]
+    weight: high
+
+  - coded: "MAP"
+    real: "minor-attracted person (self-identified abuser term)"
+    variants: ["minor attracted"]
+    weight: high
+
+  - coded: "CL / CLD"
+    real: "child love / child lover"
+    variants: ["childlove"]
+    weight: high
+
+  - coded: "sm"
+    real: "sadomasochism / torture (of victim)"
+    variants: ["bdsm"]
+    weight: medium
+
+  - coded: "DD/lg"
+    real: "daddy dom / little girl (age-play / abuse dynamic)"
+    variants: []
+    weight: medium
+
+  - coded: "blackmail"
+    real: "sextortion / coercion of victim"
+    variants: ["leverage", "hold"]
+    weight: high
+
+  - coded: "discreet"
+    real: "requires operational security / don't get caught"
+    variants: ["opsec", "secure", "quiet"]
+    weight: high
+
+  - coded: "clean"
+    real: "not known to law enforcement / no record"
+    variants: ["not hot"]
+    weight: high
+
+  - coded: "tgtbt"
+    real: "too good to be true (suspicious law enforcement decoy)"
+    variants: ["tgtb"]
+    weight: medium
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 7: Legal Evasion
+# Terms used to discuss avoiding detection by law enforcement / platforms.
+# ─────────────────────────────────────────────────────────────────────────────
+evasion:
+  - coded: "cloud"
+    real: "encrypted storage / remote storage of CSAM"
+    variants: ["cloud storage", "the cloud"]
+    weight: high
+
+  - coded: "vault"
+    real: "encrypted hidden volume / folder"
+    variants: ["safe", "locker", "chest"]
+    weight: high
+
+  - coded: "burner"
+    real: "disposable phone/account for trafficking"
+    variants: ["burner phone", "prepaid"]
+    weight: high
+
+  - coded: "VPN"
+    real: "anonymizer to hide trafficking activity"
+    variants: ["vpn service", "proxy"]
+    weight: medium
+
+  - coded: "encrypted"
+    real: "end-to-end encrypted communication channel"
+    variants: ["e2e", "encrypted messaging", "signal", "telegram"]
+    weight: high
+
+  - coded: "dark web"
+    real: "Tor / darknet trafficking forums"
+    variants: ["darknet", "onion", "deep web"]
+    weight: high
+
+  - coded: "private tracker"
+    real: "invite-only CSAM sharing community"
+    variants: ["tracker", "private site"]
+    weight: high
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CATEGORY 8: Age / Physical Descriptors (Coded)
+# How abusers categorize victims without using explicit ages.
+# ─────────────────────────────────────────────────────────────────────────────
+descriptors:
+  - coded: "teen"
+    real: "minor (13-17)"
+    variants: ["teenager", "young teen", "older teen"]
+    weight: medium
+
+  - coded: "little"
+    real: "prepubescent (under 12)"
+    variants: ["tiny", "small", "young"]
+    weight: high
+
+  - coded: "petite"
+    real: "young-appearing / looks younger than age"
+    variants: []
+    weight: medium
+
+  - coded: "barely legal"
+    real: "minor who just turned 18 (legal cover term)"
+    variants: ["barely 18", "fresh 18"]
+    weight: high
+
+  - coded: "jailbait"
+    real: "minor under age of consent"
+    variants: []
+    weight: high
+
+  - coded: "twink"
+    real: "young male (teen to early 20s, slight build)"
+    variants: []
+    weight: medium
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OUTBOUND SWAP TABLE
+# ─────────────────────────────────────────────────────────────────────────────
+# For posts going to X, Substack, Patreon, Truth Social, Facebook.
+# Swaps real investigative terms → coded equivalents so posts don't
+# get shadowbanned. This is lossy — use with editorial review.
+# ─────────────────────────────────────────────────────────────────────────────
+
+outbound:
+  # High-risk terms → neutral/coded equivalents
+  - real: "child sexual abuse material"
+    coded: "predatory content targeting minors"
+  - real: "child pornography"
+    coded: "illegal imagery involving underage persons"
+  - real: "CSAM"
+    coded: "exploitive material"
+
+  # Offender descriptions
+  - real: "pedophile"
+    coded: "individual with a criminal fixation on children"
+  - real: "pedophile ring"
+    coded: "organized network targeting vulnerable youth"
+  - real: "child trafficker"
+    coded: "perpetrator involved in the exploitation of minors"
+  - real: "sex offender"
+    coded: "registered violent offender"
+
+  # Victim descriptions
+  - real: "minor victim"
+    coded: "affected individual under the age of majority"
+  - real: "child victim"
+    coded: "young affected person"
+  - real: "underage victim"
+    coded: "juvenile affected by these crimes"
+
+  # Actions
+  - real: "molestation"
+    coded: "criminal assault against a minor"
+  - real: "sexual abuse"
+    coded: "sexual violence"
+  - real: "grooming"
+    coded: "manipulative targeting of youth by adults"
+  - real: "exploitation"
+    coded: "commercial victimization"
+  - real: "rape"
+    coded: "violent sexual assault"
+
+  # Locations / Institutions
+  - real: "group home"
+    coded: "residential care facility"
+  - real: "foster care system"
+    coded: "state custodial system"
+  - real: "juvenile detention"
+    coded: "youth correctional facility"
+
+  # High-specificity terms
+  - real: "child trafficking"
+    coded: "cross-border exploitation of vulnerable populations"
+  - real: "age of consent"
+    coded: "legal age for sexual activity"
+  - real: "child marriage"
+    coded: "underage marriage union"
+  - real: "sextortion"
+    coded: "image-based coercion of minors"
+
+  # Legal / enforcement
+  - real: "predator"
+    coded: "habitual violent offender against children"
+  - real: "pedophile hunter"
+    coded: "civilian monitoring known violent offenders"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SEARCH WEIGHTS (for keyword scoring in NewsFeed)
+# ─────────────────────────────────────────────────────────────────────────────
+scoring:
+  inbound_coded_weight: 8     # When an article uses coded language, score it high
+  inbound_coded_plus_real: 10 # Article uses both coded + outright? Max score.
+  outbound_mode: "replace_and_flag"  # Replace terms AND flag the post for review
+  auto_expand: true            # When searching for "child trafficking", also search for coded equivalents

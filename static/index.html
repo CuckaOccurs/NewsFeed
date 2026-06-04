@@ -195,5 +195,54 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/static/app.js"></script>
+
+    <!-- PUBLISH MODAL -->
+    <div id="publish-modal" class="modal-overlay" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Publish Article</h2>
+                <button onclick="closePublishModal()" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="publish-modal-article-id">
+                <div class="modal-section">
+                    <h4 id="publish-modal-title" class="publish-title"></h4>
+                </div>
+                <div class="modal-section">
+                    <label>Platform:</label>
+                    <select id="publish-platform" class="glass-select" onchange="document.getElementById('publish-modal-text').dispatchEvent(new Event('input'))">
+                        <option value="x">X / Twitter</option>
+                        <option value="substack">Substack</option>
+                        <option value="patreon">Patreon</option>
+                        <option value="truthsocial">Truth Social</option>
+                    </select>
+                </div>
+                <div class="modal-section">
+                    <label>Post Text:</label>
+                    <textarea id="publish-modal-text" class="modal-textarea" rows="8"
+                        oninput="updatePublishPreview(this.value, document.getElementById('publish-platform').value)"></textarea>
+                </div>
+                <div class="modal-section">
+                    <label>
+                        <input type="checkbox" id="publish-use-swap" checked onchange="document.getElementById('publish-modal-text').dispatchEvent(new Event('input'))">
+                        Swap flagged terms for publishing safety
+                    </label>
+                    <label>
+                        <input type="checkbox" id="publish-use-draft">
+                        Generate AI draft (Ollama)
+                    </label>
+                </div>
+                <div class="modal-section">
+                    <h4>Preview</h4>
+                    <div id="publish-preview" class="publish-preview"></div>
+                    <div id="publish-swap-info" class="publish-swap-info"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closePublishModal()" class="btn btn-secondary">Cancel</button>
+                <button onclick="publishNow()" class="btn btn-accent">Publish</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

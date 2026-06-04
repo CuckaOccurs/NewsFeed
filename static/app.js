@@ -168,6 +168,7 @@ function renderArticles() {
             <div class="article-header">
                 <div class="article-title">${escapeHtml(a.title)}</div>
                 <div class="article-score">${a.score}/10</div>
+                ${pedodictStatusBadge(a.threads)}
             </div>
             <div class="article-threads">
                 ${(a.threads||[]).map(t => `<span class="thread-tag">${t}</span>`).join('')}
@@ -294,7 +295,10 @@ async function selectArticle(articleId) {
             <div class="detail-actions">
                 <button onclick="window.open('${resp.link}','_blank')" class="btn btn-primary">Open Article</button>
                 <button onclick="exportArticle(${articleId})" class="btn btn-secondary">Export</button>
+                <button onclick="scanAndShowPedodict(${articleId})" class="btn btn-secondary" id="pedoscan-btn-${articleId}">Scan Coded Terms</button>
+                <button onclick="openPublishModal(${articleId})" class="btn btn-accent">Publish</button>
             </div>
+            <div id="pedodict-scan-result-${articleId}" class="pedodict-scan-result" style="display:none"></div>
         `;
 
         // Show detail panel (right side)
@@ -477,6 +481,157 @@ async function exportArticle(articleId) {
     document.body.removeChild(el);
     URL.revokeObjectURL(url);
     showNotification('Exported');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PEDODICT — Coded Language Detection & Safe Publishing
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function scanAndShowPedodict(articleId) {
+    const btn = document.getElementById(`pedoscan-btn-${articleId}`);
+    const resultDiv = document.getElementById(`pedodict-scan-result-${articleId}`);
+    if (!btn || !resultDiv) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Scanning...';
+    resultDiv.style.display = 'none';
+
+    try {
+        // Get full article text for scanning
+        const article = state.selectedArticle;
+        const textToScan = [article.title, article.description, (article.full_text || '')].filter(Boolean).join(' ');
+        if (!textToScan.trim()) {
+            resultDiv.innerHTML = '<div class="pedo-scan-empty">No text to scan</div>';
+            resultDiv.style.display = 'block';
+            btn.textContent = 'Rescan';
+            btn.disabled = false;
+            return;
+        }
+
+        const resp = await api('/pedodict/scan', { method: 'POST', body: { text: textToScan } });
+        const matches = resp.matches || [];
+        const boost = resp.boost || 0;
+
+        if (!matches.length) {
+            resultDiv.innerHTML = '<div class="pedo-scan-empty">No coded trafficking language detected</div>';
+        } else {
+            resultDiv.innerHTML = `
+                <div class="pedo-scan-header">
+                    <span class="pedo-scan-badge">${matches.length} coded term${matches.length > 1 ? 's' : ''} detected (boost +${boost})</span>
+                </div>
+                <div class="pedo-scan-list">
+                    ${matches.map(m => `
+                        <div class="pedo-scan-item">
+                            <span class="pedo-scan-term">${escapeHtml(m.term_found)}</span>
+                            <span class="pedo-scan-arrow">&rarr;</span>
+                            <span class="pedo-scan-meaning">${escapeHtml(m.meaning)}</span>
+                            <span class="pedo-scan-weight">+${m.boost}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="pedo-scan-hint">${matches.length >= 3 ? '⚠ High density of coded language — this article likely discusses trafficking activity' : ''}</div>
+            `;
+        }
+        resultDiv.style.display = 'block';
+    } catch (err) {
+        resultDiv.innerHTML = `<div class="pedo-scan-error">Scan failed: ${escapeHtml(err.message)}</div>`;
+        resultDiv.style.display = 'block';
+    }
+    btn.textContent = 'Rescan';
+    btn.disabled = false;
+}
+
+async function openPublishModal(articleId) {
+    const modal = document.getElementById('publish-modal');
+    const article = state.selectedArticle;
+    if (!modal || !article) return;
+
+    document.getElementById('publish-modal-article-id').value = articleId;
+    document.getElementById('publish-modal-title').textContent = article.title;
+
+    // Build body text from description + notes
+    const notes = (article.notes || []).map(n => n.text).join('\n');
+    const bodyText = [article.description || '', article.full_text || '', notes].filter(Boolean).join('\n\n');
+    document.getElementById('publish-modal-text').value = bodyText;
+
+    // Set up platform
+    const platform = document.getElementById('publish-platform').value;
+
+    // Do initial swap
+    await updatePublishPreview(bodyText, platform);
+
+    modal.style.display = 'flex';
+}
+
+async function updatePublishPreview(text, platform) {
+    try {
+        const resp = await api('/pedodict/swap', { method: 'POST', body: { text, platform } });
+        document.getElementById('publish-preview').innerHTML = escapeHtml(resp.swapped).replace(/\n/g, '<br>');
+        document.getElementById('publish-swap-info').innerHTML = resp.changed
+            ? `<span class="pedo-swap-info">Swapped ${resp.flags.length} term${resp.flags.length > 1 ? 's' : ''}: ${resp.flags.join(', ')}</span>`
+            : '<span class="pedo-swap-none">No terms needed swapping</span>';
+    } catch (err) {
+        document.getElementById('publish-preview').innerHTML = `<span class="pedo-scan-error">Failed to generate preview: ${escapeHtml(err.message)}</span>`;
+    }
+}
+
+async function publishNow() {
+    const modal = document.getElementById('publish-modal');
+    const articleId = document.getElementById('publish-modal-article-id').value;
+    const platform = document.getElementById('publish-platform').value;
+    const useSwap = document.getElementById('publish-use-swap').checked;
+
+    let text = document.getElementById('publish-modal-text').value;
+    if (useSwap) {
+        try {
+            const resp = await api('/pedodict/swap', { method: 'POST', body: { text, platform } });
+            text = resp.swapped;
+        } catch (err) {
+            showNotification('Swap failed, publishing original: ' + err.message, 'error');
+        }
+    }
+
+    // Check for Ollama draft option
+    const useDraft = document.getElementById('publish-use-draft').checked;
+    if (useDraft) {
+        try {
+            const article = state.selectedArticle;
+            const draftResp = await api('/ai/draft', {
+                method: 'POST',
+                body: { title: article.title, text, platform }
+            });
+            text = draftResp.draft;
+            document.getElementById('publish-preview').innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+            document.getElementById('publish-swap-info').innerHTML = '<span class="pedo-swap-info" style="color:#57e389">Draft generated by AI — review before posting</span>';
+            showNotification('AI draft generated — review & publish', 'info');
+            return; // Don't auto-publish drafts — let user review
+        } catch (err) {
+            showNotification('AI draft unavailable, posting directly: ' + err.message, 'info');
+        }
+    }
+
+    // TODO: actual platform posting via API — currently logs + returns preview
+    // Future: route to X/Substack/Patreon API endpoints
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const el = document.createElement('a');
+    el.href = url;
+    el.download = `publish-${articleId}-${platform}.txt`;
+    document.body.appendChild(el); el.click();
+    document.body.removeChild(el);
+    URL.revokeObjectURL(url);
+
+    showNotification(`Preview saved for ${platform.toUpperCase()} — post manually`, 'info');
+    closePublishModal();
+}
+
+function closePublishModal() {
+    document.getElementById('publish-modal').style.display = 'none';
+}
+
+function pedodictStatusBadge(threads) {
+    if (!threads || !threads.includes('coded-argot')) return '';
+    return '<span class="pedo-card-badge" title="Contains coded trafficking language">C</span>';
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
